@@ -1,0 +1,18 @@
+resource "google_pubsub_topic" "topic" {
+  name = "localstack-events"
+}
+
+resource "google_sql_database_instance" "instance" {
+  name             = "pipeline-db"
+  database_version = "POSTGRES_13"
+  region           = var.gcp_region
+
+  settings {
+    tier = "db-f1-micro"
+  }
+}
+
+resource "google_sql_database" "db" {
+  name     = "pipelinedb"
+  instance = google_sql_database_instance.instance.name
+}

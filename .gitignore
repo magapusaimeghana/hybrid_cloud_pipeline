@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+.venv
+venv/
+
+# Docker
+*.log
+docker-data/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# LocalStack
+.localstack/
+
+# Zip files
+*.zip
+
+# Secrets
+gcp-key.json
+
+# LocalStack runtime data
+localstack_data/
+
+# Terraform
+.terraform/
+terraform.tfstate
+terraform.tfstate.backup
