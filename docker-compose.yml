@@ -1,3 +1,5 @@
+version: "3.8"
+
 services:
   localstack:
     image: localstack/localstack:latest
@@ -5,27 +7,18 @@ services:
     ports:
       - "4566:4566"
     environment:
-      PYTHONUNBUFFERED: "1"
-      AWS_ACCESS_KEY_ID: test
-      AWS_SECRET_ACCESS_KEY: test
-      AWS_DEFAULT_REGION: us-east-1
-
-
+      - SERVICES=s3,sqs,dynamodb
+      - DEBUG=1
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+      - AWS_DEFAULT_REGION=us-east-1
     volumes:
-      - ./localstack/init:/etc/localstack/init/ready.d
-    healthcheck:
-      test: ["CMD", "awslocal", "sqs", "list-queues"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
+      - /var/run/docker.sock:/var/run/docker.sock
 
   bridge_app:
     build:
       context: .
       dockerfile: Dockerfile.bridge
     container_name: bridge_app
-    env_file:
-      - .env
     depends_on:
-      localstack:
-        condition: service_healthy
+      - localstack
