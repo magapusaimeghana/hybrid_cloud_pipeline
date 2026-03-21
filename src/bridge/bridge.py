@@ -3,14 +3,11 @@ import json
 import time
 import os
 from botocore.exceptions import ClientError
-
 QUEUE_NAME = os.environ.get("QUEUE_NAME", "data-processing-queue")
 TABLE_NAME = os.environ.get("TABLE_NAME", "processed-records")
 REGION = os.environ.get("AWS_REGION", "us-east-1")
 ENDPOINT = os.environ.get("AWS_ENDPOINT", "http://localstack:4566")
-
 print("Bridge service starting...")
-
 # AWS clients
 sqs = boto3.client(
     "sqs",
